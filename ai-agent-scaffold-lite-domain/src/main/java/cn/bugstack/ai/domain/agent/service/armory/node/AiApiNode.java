@@ -13,6 +13,10 @@ import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
 
+/**
+ *  AI 接口配置节点
+ *  API 地址、密钥、接口路径等
+ */
 @Slf4j
 @Service
 public class AiApiNode extends AbstractArmorySupport {

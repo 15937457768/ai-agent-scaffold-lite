@@ -12,9 +12,6 @@ import javax.annotation.Resource;
 
 /**
  * 根节点
- *
- * @author xiaofuge bugstack.cn @小傅哥
- * 2025/12/17 08:16
  */
 @Slf4j
 @Service
@@ -25,7 +22,6 @@ public class RootNode extends AbstractArmorySupport {
 
     @Override
     protected AiAgentRegisterVO doApply(ArmoryCommandEntity requestParameter, DefaultArmoryFactory.DynamicContext dynamicContext) throws Exception {
-
         // 路由到下一个节点
         return router(requestParameter, dynamicContext);
     }

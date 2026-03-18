@@ -22,7 +22,8 @@ public class ArmoryService implements IArmoryService {
     @Override
     public void acceptArmoryAgents(List<AiAgentConfigTableVO> tables) throws Exception {
         for (AiAgentConfigTableVO table : tables) {
-            StrategyHandler<ArmoryCommandEntity, DefaultArmoryFactory.DynamicContext, AiAgentRegisterVO> handler = defaultArmoryFactory.armoryStrategyHandler();
+            StrategyHandler<ArmoryCommandEntity, DefaultArmoryFactory.DynamicContext, AiAgentRegisterVO> handler =
+                    defaultArmoryFactory.armoryStrategyHandler();
             handler.apply(
                     ArmoryCommandEntity.builder()
                             .aiAgentConfigTableVO(table)

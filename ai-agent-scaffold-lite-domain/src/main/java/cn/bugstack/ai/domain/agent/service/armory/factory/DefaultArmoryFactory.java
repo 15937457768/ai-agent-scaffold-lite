@@ -1,9 +1,12 @@
 package cn.bugstack.ai.domain.agent.service.armory.factory;
 
 import cn.bugstack.ai.domain.agent.model.entity.ArmoryCommandEntity;
+import cn.bugstack.ai.domain.agent.model.valobj.AiAgentConfigTableVO;
 import cn.bugstack.ai.domain.agent.model.valobj.AiAgentRegisterVO;
 import cn.bugstack.ai.domain.agent.service.armory.node.RootNode;
 import cn.bugstack.wrench.design.framework.tree.StrategyHandler;
+import com.google.adk.agents.BaseAgent;
+import com.google.adk.agents.SequentialAgent;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -13,8 +16,8 @@ import org.springframework.ai.openai.api.OpenAiApi;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * 默认的装配工厂
@@ -51,6 +54,18 @@ public class DefaultArmoryFactory {
          */
         private ChatModel chatModel;
 
+        /**
+         * 智能体配置组
+         */
+        private Map<String, BaseAgent> agentGroup = new HashMap<>();
+
+        /**
+         * 当前步骤索引
+         */
+        private AtomicInteger currentStepIndex = new AtomicInteger(0);
+
+        private AiAgentConfigTableVO.Module.AgentWorkflow currentAgentWorkflow;
+
         private Map<String, Object> dataObjects = new HashMap<>();
 
         public <T> void setValue(String key, T value) {
@@ -61,6 +76,29 @@ public class DefaultArmoryFactory {
             return (T) dataObjects.get(key);
         }
 
+        public List<BaseAgent> queryAgentList(List<String> agentNames) {
+            if(agentNames == null || agentNames.isEmpty() || agentGroup == null) {
+                return Collections.emptyList();
+            }
+
+            List<BaseAgent> agents = new ArrayList<>();
+
+            for(String name : agentNames) {
+                BaseAgent agent = agentGroup.get(name);
+                if(agent != null) {
+                    agents.add(agent);
+                }
+            }
+            return agents;
+        }
+
+        public void addCurrentStepIndex(){
+            currentStepIndex.incrementAndGet();
+        }
+
+        public int getCurrentStepIndex(){
+            return currentStepIndex.get();
+        }
     }
 
 }
